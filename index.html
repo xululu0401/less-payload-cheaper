@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>少拉几吨反而便宜</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #eceae4; color: #1f1f1f; line-height: 1.6; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 14px 40px; }
+  h1 { font-size: 26px; letter-spacing: 1px; }
+  .lead { color: #555; font-size: 14px; margin: 4px 0 14px; }
+  .card { background: #fff; border-radius: 8px; padding: 14px; border: 1px solid #d6d2c8; margin-bottom: 14px; min-width: 0; }
+  .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 8px; overflow-wrap: anywhere; }
+  fieldset { border: 1px solid #e2ded3; border-radius: 6px; padding: 8px 10px 10px; min-width: 0; }
+  legend { font-size: 13px; font-weight: 600; padding: 0 4px; color: #333; }
+  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; align-items: end; }
+  label { font-size: 12px; color: #555; display: block; overflow-wrap: anywhere; line-height: 1.35; margin-bottom: 2px; }
+  label small { color: #888; }
+  input { font: inherit; width: 100%; min-width: 0; padding: 5px 7px; border: 1px solid #bdb6a6; border-radius: 6px; background: #fff; font-variant-numeric: tabular-nums; }
+  .bad { border-color: #b3261e !important; background: #fdeeed !important; }
+  button { font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 6px; border: 1px solid #2d3a4a; background: #2d3a4a; color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: #2d3a4a; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .err { display: none; background: #fdeeed; border: 1px solid #ecb8b3; color: #8c1d16; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .muted { color: #666; font-size: 12px; overflow-wrap: anywhere; }
+  #big { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
+  #big.ok { color: #22603a; } #big.no { color: #8c1d16; } #big.eq { color: #6b5a12; }
+  #facts { margin: 10px 0 0 18px; font-size: 13px; } #facts li { margin: 3px 0; overflow-wrap: anywhere; }
+  /* 两张单据 */
+  .bills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bill { background: #fffdf7; border: 1px solid #d9d2bf; border-radius: 4px; padding: 14px 16px 12px; font-variant-numeric: tabular-nums; position: relative; min-width: 0;
+    background-image: repeating-linear-gradient(#fffdf7 0 27px, #f1ecdd 27px 28px); }
+  .bill.win { border: 2px solid #22603a; }
+  .bill h3 { font-size: 16px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px dashed #bfb6a0; padding-bottom: 4px; margin-bottom: 6px; }
+  .bill h3 span { font-size: 12px; font-weight: 500; color: #777; }
+  .bill .ln { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 28px; }
+  .bill .ln b { font-weight: 600; white-space: nowrap; } .bill .ln span { min-width: 0; overflow-wrap: anywhere; }
+  .bill .tot { border-top: 2px solid #333; margin-top: 4px; padding-top: 2px; }
+  .bill .pt { font-size: 22px; font-weight: 700; line-height: 1.4; margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .bill .stamp { display: inline-block; margin: 2px 0 4px; border: 3px solid #22603a; color: #22603a; font-weight: 700; padding: 0 8px; transform: rotate(-8deg); border-radius: 4px; background: rgba(255,255,255,.7); font-size: 15px; }
+  .bill .stamp.r { border-color: #b3261e; color: #b3261e; }
+  .bill.na { background: #f6f3ec; color: #777; }
+  .massbar { margin-top: 8px; }
+  .massbar .bar { display: flex; height: 22px; border-radius: 3px; overflow: hidden; border: 1px solid #c9c2ae; }
+  .massbar .bar div { height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #555; margin-top: 4px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; border-radius: 2px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .tbl { overflow-x: auto; } table.t { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 420px; font-variant-numeric: tabular-nums; }
+  table.t th, table.t td { border-bottom: 1px solid #ebe7dc; padding: 5px 6px; text-align: right; white-space: nowrap; } table.t th:first-child, table.t td:first-child { text-align: left; white-space: normal; }
+  table.t th { font-weight: 500; color: #666; }
+  .sug { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; } .sug span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .sug button { flex: none; }
+  @media (max-width: 900px) { .groups { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { h1 { font-size: 22px; } .bills { grid-template-columns: minmax(0, 1fr); } .g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>少拉几吨反而便宜</h1>
+  <p class="lead">一级火箭要回收，就得多带腿和舵，还要留一截燃料降落，每次送上去的货变少了。可它能飞很多次。这页把同一枚火箭的一次性版和回收版各开一张单子，算每吨货多少钱，再告诉你：至少飞几次、成功率多低、翻新多贵就不划算了。</p>
+
+  <div class="card">
+    <div class="groups">
+      <fieldset><legend>火箭（两级）</legend><div class="g">
+        <div><label for="d1">一级干重 <small>吨</small></label><input id="d1" inputmode="decimal"></div>
+        <div><label for="p1">一级推进剂 <small>吨</small></label><input id="p1" inputmode="decimal"></div>
+        <div><label for="i1">一级比冲 <small>秒</small></label><input id="i1" inputmode="decimal"></div>
+        <div><label for="d2">二级干重 <small>吨</small></label><input id="d2" inputmode="decimal"></div>
+        <div><label for="p2">二级推进剂 <small>吨</small></label><input id="p2" inputmode="decimal"></div>
+        <div><label for="i2">二级比冲 <small>秒</small></label><input id="i2" inputmode="decimal"></div>
+        <div><label for="dv">入轨要的速度增量 <small>米/秒</small></label><input id="dv" inputmode="decimal"></div>
+        <div><label for="dd">回收多带干重 <small>吨</small></label><input id="dd" inputmode="decimal"></div>
+        <div><label for="dvl">降落预留速度 <small>米/秒</small></label><input id="dvl" inputmode="decimal"></div>
+      </div></fieldset>
+      <fieldset><legend>每次花的钱（万元）</legend><div class="g">
+        <div><label for="c1">一级造价</label><input id="c1" inputmode="decimal"></div>
+        <div><label for="c2">二级造价</label><input id="c2" inputmode="decimal"></div>
+        <div><label for="o">其他费用</label><input id="o" inputmode="decimal"></div>
+        <div><label for="prem">回收型一级贵 <small>%</small></label><input id="prem" inputmode="decimal"></div>
+        <div><label for="rf">每次翻新费</label><input id="rf" inputmode="decimal"></div>
+        <div><label for="s">每次回收作业费</label><input id="s" inputmode="decimal"></div>
+      </div></fieldset>
+      <fieldset><legend>能飞几次</legend><div class="g">
+        <div><label for="p">回收成功率 <small>%</small></label><input id="p" inputmode="decimal"></div>
+        <div><label for="n">一枚最多飞 <small>次</small></label><input id="n" inputmode="numeric"></div>
+        <div><label for="m">这批货 <small>吨，0=不算</small></label><input id="m" inputmode="decimal"></div>
+      </div>
+      <p class="muted" style="margin-top:6px">摔了一次这枚就没了，所以「最多飞 10 次、成功率 95%」平均只飞得到 8 次左右。</p>
+      </fieldset>
+    </div>
+    <div class="row" id="presets"></div>
+    <p class="muted" style="margin-top:8px">默认数字是虚构的，量级参考公开科普里的两级液体火箭，不代表任何真实型号、公司或报价。「速度增量」已经包含重力和空气阻力损失，近地轨道一般按九千多米/秒估。</p>
+  </div>
+
+  <div class="err" id="error"></div>
+
+  <div id="out">
+    <div class="card">
+      <h2>结论</h2>
+      <div id="big"></div>
+      <ul id="facts"></ul>
+    </div>
+
+    <div class="card">
+      <h2>两张单子（每次发射，平均）</h2>
+      <div class="bills" id="bills"></div>
+      <div class="massbar" id="mass"></div>
+    </div>
+
+    <div class="card">
+      <h2>一枚一级最多飞几次，每吨多少钱</h2>
+      <p class="muted" style="margin-bottom:6px">横轴是「一枚最多飞几次」，其余条件不变。灰线是一次性每吨，绿线是回收版每吨；绿线落到灰线下面就划算了。竖线是现在填的次数。</p>
+      <div class="chart" id="chart"></div>
+    </div>
+
+    <div class="card">
+      <h2>逐项对照</h2>
+      <div class="tbl"><table class="t" id="tbl"></table></div>
+    </div>
+
+    <div class="card" id="sugCard">
+      <h2>改一处试试（点了直接改上面的数）</h2>
+      <div id="sugs"></div>
+    </div>
+
+    <div class="card">
+      <h2>带走</h2>
+      <div class="row">
+        <button id="dlPNG">结果卡 PNG</button><button id="dlCSV" class="ghost">对照表 CSV</button><button id="dlMD" class="ghost">说明 MD</button><button id="dlJSON" class="ghost">备份 JSON</button>
+        <button id="reset" class="ghost">恢复默认</button>
+      </div>
+      <p class="muted" style="margin-top:8px">填的内容只存在这台设备的浏览器里，刷新后还在；不会上传。</p>
+    </div>
+
+    <div class="card">
+      <h2>这页怎么算的、不管什么</h2>
+      <p class="muted">载荷：两级火箭方程，每级一个平均比冲。一级上升用的推进剂 = 一级推进剂 − 降落预留；降落预留 = 回收型一级干重 ×（e^(降落速度 ÷ (一级比冲 × 9.80665)) − 1），就是让空的一级自己减速落地要烧掉的那截。求「两级速度增量加起来刚好够」的最大载荷。<br>钱：回收型一级平均能飞 E = 1 + p + p² + … + p^(N−1) 次（p 是成功率，N 是最多飞几次，摔了就没了）。每次平均 = 回收型一级造价 ÷ E + 翻新费 ×（E − 1）÷ E + 回收作业 + 二级 + 其他。每吨 = 每次 ÷ 载荷。整批按「发射次数往上取整」算。<br>不管的：助推器、三级火箭、二级或整流罩回收、降落时的空气减速、再入加热、发射窗口与排队、资金成本与折旧年限、保险定价、摔了以后的事故损失。这是量级估算，不是工程设计，也不评价任何真实火箭。</p>
+    </div>
+  </div>
+</div>
+
+  <script>
+/* 少拉几吨反而便宜 · 计算核心（浏览器挂 window.AppCore，Node 用 module.exports）
+ * 问题：一级火箭要回收，就得多带腿和舵（干重变重），还要把一部分推进剂留到降落时用，于是每次能送上去的货变少；
+ *       但一级能飞很多次，造价摊薄。到底每吨货便宜还是贵？飞几次、成功率多少、翻新多贵才划算？
+ * 模型（两级、每级一个平均比冲）：
+ *   回收预留 R = (D1+dD)·(e^(Δv_L/(I1·g)) − 1)，从一级推进剂里扣掉，不参与上升。
+ *   一级上升 Δv1 = I1·g·ln((D1'+P1+D2+P2+m)/(D1'+R+D2+P2+m))，二级 Δv2 = I2·g·ln((D2+P2+m)/(D2+m))。
+ *   载荷 m = 满足 Δv1+Δv2 ≥ Δv 的最大值（对 m 单调递减，二分）。Δv 已含重力与空气损失，不做弹道积分。
+ *   回收型一级：第 k+1 次飞要前 k 次都回收成功，期望飞行次数 E = Σ_{k=0}^{N−1} p^k，期望翻新 E−1 次。
+ *   每次平均成本：一次性 = C1+C2+O；回收 = (C1·(1+加价) + 翻新·(E−1))/E + 回收作业 + C2 + O。每吨 = 每次 ÷ 载荷。
+ * 默认数据是虚构的，量级参考公开科普，不代表任何真实型号、公司与报价。 */
+(function (root) {
+  'use strict';
+  const G0 = 9.80665;
+  const FIELDS = ['d1', 'p1', 'i1', 'd2', 'p2', 'i2', 'dv', 'dd', 'dvl', 'c1', 'c2', 'o', 'prem', 'rf', 's', 'p', 'n', 'm'];
+  const SPEC = {
+    d1: ['一级干重', '吨', 0.1, 1000], p1: ['一级推进剂', '吨', 1, 10000], i1: ['一级比冲', '秒', 100, 500],
+    d2: ['二级干重', '吨', 0.01, 200], p2: ['二级推进剂', '吨', 0.1, 2000], i2: ['二级比冲', '秒', 100, 500],
+    dv: ['入轨要的速度增量', '米/秒', 1000, 20000], dd: ['回收要多带的干重', '吨', 0, 500], dvl: ['回收预留的速度增量', '米/秒', 0, 5000],
+    c1: ['一级造价', '万元', 0, 1e7], c2: ['二级造价', '万元', 0, 1e7], o: ['每次其他费用', '万元', 0, 1e7],
+    prem: ['回收型一级贵', '%', 0, 500], rf: ['每次翻新费', '万元', 0, 1e7], s: ['每次回收作业费', '万元', 0, 1e7],
+    p: ['回收成功率', '%', 0, 100], n: ['一枚最多飞', '次', 1, 100], m: ['这批货一共', '吨', 0, 1e6],
+  };
+  const DEFAULT = { d1: '25', p1: '400', i1: '300', d2: '4', p2: '100', i2: '345', dv: '9400', dd: '2', dvl: '3200',
+    c1: '6000', c2: '2500', o: '1000', prem: '20', rf: '800', s: '300', p: '95', n: '10', m: '100' };
+  const PRESETS = [
+    ['默认：返场降落', DEFAULT],
+    ['降落在海上船上', Object.assign({}, DEFAULT, { dvl: '1500', s: '500' })],
+    ['翻新太贵、常摔', Object.assign({}, DEFAULT, { rf: '3000', p: '80' })],
+    ['小火箭硬要回收', { d1: '3', p1: '30', i1: '290', d2: '0.8', p2: '8', i2: '330', dv: '9400', dd: '0.5', dvl: '4500',
+      c1: '1500', c2: '600', o: '300', prem: '25', rf: '200', s: '100', p: '90', n: '10', m: '5' }],
+  ];
+
+  /* —— 格式 —— */
+  const group = (s) => s.replace(/^(-?\d+)/, (x) => x.replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  const f = (v, d) => group((Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d));
+  const t2 = (v) => f(v, 2), w1 = (v) => f(v, 1), pc = (v) => f(v * 100, 1) + '%';
+
+  /* —— 解析 —— */
+  const NUM = /^\d+(\.\d+)?$/;
+  function str(v) { return v == null || typeof v === 'object' ? '' : String(v).trim(); }
+  function parse(s) {
+    const errs = [], P = {};
+    for (const k of FIELDS) {
+      const [lab, unit, lo, hi] = SPEC[k], t = str(s[k]).replace(/,/g, '');
+      if (!t) { errs.push({ field: k, msg: lab + '没填' }); continue; }
+      if (!NUM.test(t)) { errs.push({ field: k, msg: lab + '要写不带负号的数字（' + unit + '）' }); continue; }
+      const v = parseFloat(t);
+      if (k === 'n' && !/^\d+$/.test(t)) { errs.push({ field: k, msg: '一枚最多飞几次要写整数' }); continue; }
+      if (v < lo || v > hi) { errs.push({ field: k, msg: lab + '要在 ' + group(String(lo)) + '–' + group(String(hi)) + ' ' + unit + ' 之间' }); continue; }
+      P[k] = v;
+    }
+    return { P, errs };
+  }
+
+  /* —— 质量与载荷 —— */
+  function dvOf(P, rec, m) {
+    const D1 = P.d1 + (rec ? P.dd : 0), R = rec ? D1 * (Math.exp(P.dvl / (P.i1 * G0)) - 1) : 0;
+    const top = P.d2 + P.p2 + m;
+    const dv1 = P.i1 * G0 * Math.log((D1 + P.p1 + top) / (D1 + R + top));
+    const dv2 = P.i2 * G0 * Math.log((P.d2 + P.p2 + m) / (P.d2 + m));
+    return { D1, R, dv1, dv2 };
+  }
+  function payload(P, rec) {
+    const D1 = P.d1 + (rec ? P.dd : 0), R = rec ? D1 * (Math.exp(P.dvl / (P.i1 * G0)) - 1) : 0;
+    if (R >= P.p1) return { ok: false, why: 'reserve', R, D1 };
+    const z = dvOf(P, rec, 0), g0 = z.dv1 + z.dv2 - P.dv;
+    if (g0 < 0) return { ok: false, why: 'short', R, D1, gap: -g0 };
+    let lo = 0, hi = 1;
+    while (dvOf(P, rec, hi).dv1 + dvOf(P, rec, hi).dv2 >= P.dv) hi *= 2;
+    for (let k = 0; k < 200 && hi - lo > 1e-12; k++) { const mid = (lo + hi) / 2; const q = dvOf(P, rec, mid); if (q.dv1 + q.dv2 >= P.dv) lo = mid; else hi = mid; }
+    const q = dvOf(P, rec, lo);
+    return { ok: true, m: lo, R, D1, dv1: q.dv1, dv2: q.dv2, lift: D1 + P.p1 + P.d2 + P.p2 + lo, ascent: P.p1 - R };
+  }
+
+  /* —— 钱 —— */
+  function flights(p, N) { return p >= 1 ? N : (1 - Math.pow(p, N)) / (1 - p); }
+  function costExp(P) { return { items: [['一级（用一次扔掉）', P.c1], ['二级', P.c2], ['其他（发射场、保险等）', P.o]], total: P.c1 + P.c2 + P.o }; }
+  function costRec(P, over) {
+    const Q = Object.assign({}, P, over || {}), E = flights(Q.p / 100, Q.n), A = Q.c1 * (1 + Q.prem / 100);
+    const a1 = A / E, a2 = Q.rf * (E - 1) / E;
+    return { E, items: [['一级分摊（造价 ' + w1(A) + ' ÷ 平均飞 ' + f(E, 2) + ' 次）', a1], ['翻新分摊', a2], ['回收作业', Q.s], ['二级', Q.c2], ['其他（发射场、保险等）', Q.o]], total: a1 + a2 + Q.s + Q.c2 + Q.o };
+  }
+  const perTon = (cost, pl) => cost / pl.m;
+
+  /* —— 临界值（只改一项，其他不动） —— */
+  function crit(P, E1, R1) {
+    const target = E1.cost / E1.pl.m; /* 一次性每吨 */
+    const out = {};
+    const recPT = (Q) => { const pl = payload(Q, true); return pl.ok ? costRec(Q).total / pl.m : Infinity; };
+    /* 至少飞几次 */
+    out.n = null;
+    if (R1.pl.ok) for (let n = 1; n <= 1000; n++) { if (costRec(P, { n }).total / R1.pl.m < target) { out.n = n; break; } }
+    const A = P.c1 * (1 + P.prem / 100);
+    out.limitE = P.p >= 100 ? Infinity : 1 / (1 - P.p / 100); /* 飞无限次的期望上限 */
+    out.limitPT = R1.pl.ok ? (P.p >= 100 ? (A > P.rf ? P.rf : A) + P.s + P.c2 + P.o : costRec(P, { n: 1e6 }).total) / R1.pl.m : Infinity;
+    out.rfDominates = P.rf >= A; /* 翻新不比造新便宜：多飞没用 */
+    /* 成功率最低多少（每吨成本对 p 单调不增） */
+    out.p = null;
+    /* 翻新不比造新便宜时，成功率越高反而越亏（每吨成本对 p 不再单调不增），不给成功率临界 */
+    if (R1.pl.ok && !out.rfDominates) {
+      const at = (p) => costRec(P, { p }).total / R1.pl.m;
+      if (at(0) < target) out.p = 0;
+      else if (at(100) < target) { let lo = 0, hi = 100; for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; if (at(mid) < target) hi = mid; else lo = mid; } out.p = hi; }
+    }
+    /* 翻新费最多多少（线性） */
+    out.rf = null;
+    if (R1.pl.ok) {
+      const E = costRec(P).E, base = P.s + P.c2 + P.o;
+      if (E > 1 + 1e-12) out.rf = ((target * R1.pl.m - base) * E - A) / (E - 1);
+    }
+    /* 回收预留最多多少（载荷对 Δv_L 单调递减） */
+    out.dvl = null;
+    const atL = (v) => recPT(Object.assign({}, P, { dvl: v }));
+    if (atL(0) < target) { let lo = 0, hi = 5000; if (atL(hi) < target) out.dvl = 5000; else { for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; if (atL(mid) < target) lo = mid; else hi = mid; } out.dvl = lo; } }
+    /* 回收版送得上去的最大预留 */
+    out.dvlMax = null;
+    { const ok = (v) => payload(Object.assign({}, P, { dvl: v }), true).ok; if (ok(0)) { let lo = 0, hi = 5000; if (ok(hi)) out.dvlMax = 5000; else { for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; } out.dvlMax = lo; } } }
+    return out;
+  }
+
+  function norm(s) { const o = {}; FIELDS.forEach((k) => { o[k] = str(s[k]); }); return o; }
+  function numStr(v) { return String(+(+v).toFixed(6)); }
+
+  /* —— 总计算 —— */
+  function calculate(s) {
+    const { P, errs } = parse(s);
+    if (errs.length) return { ok: false, errors: errs };
+    const ple = payload(P, false);
+    if (!ple.ok) return { ok: false, errors: [{ field: 'dv', msg: ple.why === 'short' ? '一次性的也送不上去：满推进剂、货为 0 时还差 ' + group(String(Math.ceil(ple.gap))) + ' 米/秒，把推进剂加多、干重减轻、比冲提高或速度增量改小' : '一次性的参数不成立' }] };
+    const ce = costExp(P), E1 = { pl: ple, cost: ce.total, items: ce.items, pt: ce.total / ple.m };
+    const plr = payload(P, true), cr = costRec(P);
+    const R1 = { pl: plr, cost: cr.total, items: cr.items, E: cr.E, pt: plr.ok ? cr.total / plr.m : null };
+    const C = crit(P, E1, R1);
+    const R = { ok: true, P, exp: E1, rec: R1, crit: C };
+    R.verdict = !plr.ok ? 'cannot' : R1.pt < E1.pt - 1e-9 ? 'cheaper' : R1.pt > E1.pt + 1e-9 ? 'dearer' : 'tie';
+    R.batch = P.m > 0 ? { exp: batch(P.m, ple.m, E1.cost), rec: plr.ok ? batch(P.m, plr.m, R1.cost) : null } : null;
+    R.headline = headline(R);
+    R.facts = facts(R);
+    return R;
+  }
+  function batch(M, m, cost) { const k = Math.max(1, Math.ceil(M / m - 1e-9)); return { launches: k, total: k * cost }; }
+
+  /* —— 文案 —— */
+  function headline(R) {
+    const e = R.exp, r = R.rec;
+    if (R.verdict === 'cannot') return r.pl.why === 'reserve' ? '回收版不成立：留给降落的 ' + t2(r.pl.R) + ' 吨比一级的推进剂 ' + t2(R.P.p1) + ' 吨还多。' : '回收版送不上去：多带的干重和降落预留吃掉了全部运力，货为 0 时还差 ' + group(String(Math.ceil(r.pl.gap))) + ' 米/秒。';
+    const less = e.pl.m - r.pl.m, d = (e.pt - r.pt) / e.pt;
+    const head = '回收版每次少拉 ' + t2(less) + ' 吨（' + pc(less / e.pl.m) + '），';
+    if (R.verdict === 'cheaper') return head + '但每吨反而便宜 ' + pc(d) + '：' + w1(r.pt) + ' 万元/吨，一次性是 ' + w1(e.pt) + '。';
+    if (R.verdict === 'tie') return head + '每吨和一次性持平：都是 ' + w1(e.pt) + ' 万元/吨。';
+    return head + '每吨还贵 ' + pc(-d) + '：' + w1(r.pt) + ' 万元/吨，一次性只要 ' + w1(e.pt) + '。';
+  }
+  function facts(R) {
+    const P = R.P, e = R.exp, r = R.rec, c = R.crit, L = [];
+    L.push('一次性每次送 ' + t2(e.pl.m) + ' 吨，每次 ' + w1(e.cost) + ' 万元。');
+    if (r.pl.ok) {
+      L.push('回收版一级多带 ' + t2(P.dd) + ' 吨干重，' + t2(P.p1) + ' 吨推进剂里留 ' + t2(r.pl.R) + ' 吨给降落（' + pc(r.pl.R / P.p1) + '），每次送 ' + t2(r.pl.m) + ' 吨。');
+      L.push('一枚最多飞 ' + P.n + ' 次、每次回收成功 ' + w1(P.p) + '%，平均能飞 ' + f(r.E, 2) + ' 次；每次平均 ' + w1(r.cost) + ' 万元。');
+      if (c.n != null) L.push(c.n <= P.n ? '只看飞几次：每枚至少飞 ' + c.n + ' 次才比一次性便宜（现在最多 ' + P.n + ' 次）。' : '只看飞几次：每枚至少要能飞 ' + c.n + ' 次才划算，现在只填了 ' + P.n + ' 次。');
+      else L.push('只看飞几次：飞再多次也追不上一次性' + (c.rfDominates ? '（每次翻新 ' + w1(P.rf) + ' 不比造一枚新的 ' + w1(P.c1 * (1 + P.prem / 100)) + ' 便宜）' : P.p < 100 ? '（成功率 ' + w1(P.p) + '% 时平均最多飞 ' + f(c.limitE, 2) + ' 次，每吨最低也要 ' + w1(c.limitPT) + '）' : '') + '。');
+      if (c.rfDominates) L.push('只看成功率：翻新不比造新的便宜，回收越成功、翻新越多，反而越亏。');
+      else if (c.p != null) L.push(c.p <= 0 ? '只看成功率：一次都回收不回来也划算（造价和载荷已经够了）。' : '只看成功率：至少 ' + f(c.p, 1) + '% 才划算（现在 ' + w1(P.p) + '%）。');
+      else L.push('只看成功率：100% 也不划算。');
+      if (c.rf != null) L.push(c.rf >= 0 ? '只看翻新：每次翻新不超过 ' + w1(c.rf) + ' 万元就划算（现在 ' + w1(P.rf) + '）。' : '只看翻新：翻新免费也不划算。');
+      if (c.dvl != null) L.push('只看降落预留：不超过 ' + group(String(Math.floor(c.dvl))) + ' 米/秒就划算（现在 ' + group(String(P.dvl)) + '）。');
+      else L.push('只看降落预留：一点燃料不留也不划算。');
+    } else {
+      L.push(c.dvlMax != null ? '降落预留不超过 ' + group(String(Math.floor(c.dvlMax))) + ' 米/秒时回收版才送得上去（现在 ' + group(String(P.dvl)) + '）。' : '只带腿不留燃料也送不上去：多带的 ' + t2(P.dd) + ' 吨干重太重了。');
+      if (c.dvl != null) L.push('要比一次性每吨便宜，降落预留得压到 ' + group(String(Math.floor(c.dvl))) + ' 米/秒以内。');
+    }
+    if (R.batch) {
+      const b = R.batch;
+      L.push('这批 ' + group(numStr(P.m)) + ' 吨：一次性要发 ' + b.exp.launches + ' 次共 ' + w1(b.exp.total) + ' 万元' + (b.rec ? '；回收版要发 ' + b.rec.launches + ' 次，平均共 ' + w1(b.rec.total) + ' 万元。' : '；回收版送不上去。') + (b.rec && (b.rec.total < b.exp.total) !== (r.pt < e.pt) ? '（凑整次数后，整批的结论和每吨相反）' : ''));
+    }
+    return L;
+  }
+
+  /* —— 建议：只改一项到临界值靠划算的一侧，代回重算后必须真的划算 —— */
+  function suggestions(s, R) {
+    if (!R || !R.ok) return [];
+    const P = R.P, c = R.crit, out = [], base = norm(s);
+    const cand = [];
+    const pre = R.verdict === 'cheaper' ? '试底线，' : '';
+    if (c.n != null && c.n !== P.n && c.n <= 100) cand.push(['n', String(c.n), pre + (c.n > P.n ? '每枚一级能飞的次数提到 ' : '每枚一级只能飞 ') + c.n + ' 次']);
+    if (c.p != null && c.p > 0) { let v = Math.ceil(c.p * 10 - 1e-9) / 10; cand.push(['p', numStr(Math.min(100, v)), pre + (v < P.p ? '回收成功率只有 ' : '回收成功率提到 ') + numStr(Math.min(100, v)) + '%']); }
+    if (c.rf != null && c.rf >= 0) { const v = Math.floor(c.rf + 1e-9); cand.push(['rf', String(v), pre + (v > P.rf ? '每次翻新费涨到 ' : '每次翻新费压到 ') + group(String(v)) + ' 万元']); }
+    if (c.dvl != null && c.dvl < 5000) { const v = Math.floor(c.dvl / 10) * 10; cand.push(['dvl', String(v), v < P.dvl ? '降落预留压到 ' + group(String(v)) + ' 米/秒（比如改在海上船上降落，不用飞回发射场）' : pre + '降落预留加到 ' + group(String(v)) + ' 米/秒']); }
+    else if (R.verdict === 'cannot' && c.dvlMax != null) cand.push(['dvl', String(Math.floor(c.dvlMax / 10) * 10), '降落预留改成 ' + group(String(Math.floor(c.dvlMax / 10) * 10)) + ' 米/秒（只是送得上去，每吨还贵）']);
+    for (const [k, v, lab] of cand) {
+      if (v === base[k]) continue;
+      const st = Object.assign({}, base, { [k]: v }), R2 = calculate(st);
+      if (!R2.ok) continue;
+      if (R2.verdict === 'cannot') continue;
+      if (R2.verdict !== 'cheaper' && !(R.verdict === 'cannot' && /只是送得上去/.test(lab))) continue;
+      const kind = R.verdict === 'cheaper' ? '压到临界' : '改到划算';
+      out.push({ key: k, kind, state: st, pt: R2.rec.pt, text: lab + '：回收版每吨 ' + (R.rec.pt != null ? w1(R.rec.pt) + ' → ' : '') + w1(R2.rec.pt) + ' 万元，一次性 ' + w1(R2.exp.pt) + (R.verdict === 'cheaper' ? '，还划算，再差一点就不划算了' : '') });
+    }
+    return out;
+  }
+
+  /* —— 曲线：每吨成本随一枚最多飞几次 —— */
+  function curve(R, nMax) {
+    if (!R.rec.pl.ok) return [];
+    const out = [];
+    for (let n = 1; n <= nMax; n++) out.push([n, costRec(R.P, { n }).total / R.rec.pl.m]);
+    return out;
+  }
+
+  /* —— 导出 —— */
+  function head() { return ['项目', '一次性', '回收版']; }
+  function tableRows(R) {
+    const e = R.exp, r = R.rec, P = R.P, ok = r.pl.ok;
+    const rows = [
+      ['一级干重（吨）', t2(e.pl.D1), t2(r.pl.D1)],
+      ['一级推进剂用于上升（吨）', t2(P.p1), ok ? t2(r.pl.ascent) : '—'],
+      ['留给降落（吨）', '0.00', t2(r.pl.R)],
+      ['每次送上去（吨）', t2(e.pl.m), ok ? t2(r.pl.m) : '送不上去'],
+      ['平均飞几次', '1', ok ? f(r.E, 2) : '—'],
+    ];
+    const short = (k) => k.replace(/（.*/, '');
+    const items = {}; e.items.forEach(([k, v]) => { items[short(k)] = [w1(v), '—']; });
+    r.items.forEach(([k, v]) => { const key = short(k); if (!items[key]) items[key] = ['—', '—']; items[key][1] = ok ? w1(v) : '—'; });
+    for (const k of Object.keys(items)) rows.push([k + ' · 万元/次', items[k][0], items[k][1]]);
+    rows.push(['每次合计（万元）', w1(e.cost), ok ? w1(r.cost) : '—']);
+    rows.push(['每吨（万元）', w1(e.pt), ok ? w1(r.pt) : '—']);
+    rows.push(['每公斤（元）', group(String(Math.round(e.pt * 10))), ok ? group(String(Math.round(r.pt * 10))) : '—']);
+    if (R.batch) {
+      rows.push(['这批 ' + numStr(P.m) + ' 吨要发几次', String(R.batch.exp.launches), R.batch.rec ? String(R.batch.rec.launches) : '—']);
+      rows.push(['这批合计（万元）', w1(R.batch.exp.total), R.batch.rec ? w1(R.batch.rec.total) : '—']);
+    }
+    return rows;
+  }
+  function csvCell(x) { x = String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+  function toCSV(R, stamp) {
+    const meta = '# 少拉几吨反而便宜 导出于 ' + stamp + '（默认为虚构示例，不代表任何真实型号与报价）';
+    return '\ufeff' + [meta].concat([head()].concat(tableRows(R)).map((r) => r.map(csvCell).join(','))).join('\n') + '\n';
+  }
+  function toMD(R, stamp, sgs) {
+    const L = ['# 少拉几吨反而便宜', '', '导出于 ' + stamp + '。默认数据是虚构示例，不代表任何真实型号与报价。', '', '**' + R.headline + '**', ''];
+    R.facts.forEach((x) => L.push('- ' + x));
+    L.push('', '| ' + head().join(' | ') + ' |', '|---|---|---|');
+    tableRows(R).forEach((r) => L.push('| ' + r.join(' | ') + ' |'));
+    if (sgs && sgs.length) { L.push('', '## 改一处试试'); sgs.forEach((x) => L.push('- ' + x.text)); }
+    L.push('', '算法：两级火箭方程（每级一个平均比冲，Δv 已含重力与空气损失），回收预留燃料按一级干重在降落 Δv 下的火箭方程算；载荷二分求解。回收型一级平均飞行次数 = Σ p^k（k=0…N−1）。只是量级估算，不是工程设计。');
+    return L.join('\n') + '\n';
+  }
+  function toJSON(s, R, stamp) {
+    const o = { app: '少拉几吨反而便宜', exported_at: stamp, input: norm(s) };
+    if (R && R.ok) o.result = { headline: R.headline, verdict: R.verdict, expendable: { payload_t: +R.exp.pl.m.toFixed(4), per_launch: +R.exp.cost.toFixed(2), per_ton: +R.exp.pt.toFixed(2) },
+      reusable: R.rec.pl.ok ? { payload_t: +R.rec.pl.m.toFixed(4), reserve_t: +R.rec.pl.R.toFixed(4), mean_flights: +R.rec.E.toFixed(4), per_launch: +R.rec.cost.toFixed(2), per_ton: +R.rec.pt.toFixed(2) } : null,
+      breakeven: { min_flights: R.crit.n, min_success_pct: R.crit.p == null ? null : +R.crit.p.toFixed(3), max_refurb: R.crit.rf == null ? null : +R.crit.rf.toFixed(2), max_landing_dv: R.crit.dvl == null ? null : Math.floor(R.crit.dvl) } };
+    return JSON.stringify(o, null, 2);
+  }
+
+  const API = { G0, FIELDS, SPEC, DEFAULT, PRESETS, parse, dvOf, payload, flights, costExp, costRec, crit, calculate, suggestions, curve, head, tableRows, toCSV, toMD, toJSON, f, t2, w1, pc, group, norm };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else root.AppCore = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+/* 少拉几吨反而便宜 · 界面层 */
+(function () {
+  'use strict';
+  const C = window.AppCore;
+  const KEY = 'less-payload-cheaper:v1';
+  const NAME = '少拉几吨反而便宜';
+  const FIELDS = C.FIELDS;
+  const copy = (o) => JSON.parse(JSON.stringify(o));
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const MC = { dry: '#6b6f78', asc: '#c9a64a', res: '#c0392b', up: '#8fa6bf', pay: '#22603a' };
+  let state = copy(C.DEFAULT);
+  let last = null, lastSg = [];
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 隐私模式忽略 */ } }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+      const out = {};
+      for (const k of FIELDS) { const v = o[k]; if (v != null && typeof v === 'object') return null; out[k] = v == null ? '' : String(v).slice(0, 40); }
+      return out;
+    } catch (e) { return null; }
+  }
+  function fill() { FIELDS.forEach((k) => { $(k).value = state[k]; }); }
+
+  function billHtml(R, which) {
+    const isRec = which === 'rec', X = isRec ? R.rec : R.exp, ok = X.pl.ok;
+    const win = R.verdict === 'cheaper' ? 'rec' : R.verdict === 'dearer' || R.verdict === 'cannot' ? 'exp' : '';
+    let h = '<div class="bill' + (ok ? '' : ' na') + (win === which ? ' win' : '') + '" data-b="' + which + '">';
+    h += '<h3>' + (isRec ? '回收版' : '一次性') + '<span>' + (isRec ? (ok ? '一枚一级平均飞 ' + C.f(X.E, 2) + ' 次' : '货为 0 也送不上去') : '一级用一次就扔') + '</span></h3>';
+    if (win === which) h += '<div class="stamp">每吨更便宜</div>';
+    if (!ok) h += '<div class="stamp r">送不上去</div>';
+    h += '<div class="ln"><span>每次送上去</span><b>' + (ok ? C.t2(X.pl.m) + ' 吨' : '0') + '</b></div>';
+    X.items.forEach(([k, v]) => { h += '<div class="ln"><span>' + esc(k) + '</span><b>' + (ok ? C.w1(v) : '—') + '</b></div>'; });
+    h += '<div class="ln tot"><span>每次合计（万元）</span><b>' + (ok ? C.w1(X.cost) : '—') + '</b></div>';
+    h += '<div class="pt"><span>每吨</span><span>' + (ok ? C.w1(X.pt) + ' 万元' : '—') + '</span></div>';
+    return h + '</div>';
+  }
+  function massHtml(R) {
+    const P = R.P, rows = [['一次性', R.exp.pl], ['回收版', R.rec.pl]];
+    const tot = (pl) => pl.D1 + P.p1 + P.d2 + P.p2 + (pl.ok ? pl.m : 0);
+    const W = Math.max(tot(rows[0][1]), tot(rows[1][1]));
+    let h = '<p class="muted" style="margin:10px 0 4px">起飞时的质量都去哪了（条长按吨数）：</p>';
+    rows.forEach(([lab, pl]) => {
+      const seg = [['dry', pl.D1], ['asc', P.p1 - pl.R], ['res', pl.R], ['up', P.d2 + P.p2], ['pay', pl.ok ? pl.m : 0]];
+      h += '<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:48px;flex:none;font-size:12px">' + lab + '</span><div class="bar" style="flex:1;min-width:0">' +
+        seg.map(([k, v]) => '<div title="' + C.t2(Math.max(0, v)) + ' 吨" style="background:' + MC[k] + ';width:' + (Math.max(0, v) / W * 100).toFixed(3) + '%"></div>').join('') + '</div></div>';
+    });
+    const r = R.rec.pl;
+    h += '<div class="legend"><span><i style="background:' + MC.dry + '"></i>一级干重</span><span><i style="background:' + MC.asc + '"></i>一级上升用的推进剂</span><span><i style="background:' + MC.res + '"></i>留给降落 ' + C.t2(r.R) + ' 吨</span><span><i style="background:' + MC.up + '"></i>二级</span><span><i style="background:' + MC.pay + '"></i>货 ' + C.t2(R.exp.pl.m) + ' → ' + (r.ok ? C.t2(r.m) : '0') + ' 吨</span></div>';
+    return h;
+  }
+  function chartSvg(R) {
+    const P = R.P, nMax = Math.max(20, Math.min(100, P.n * 2)), cv = C.curve(R, nMax), et = R.exp.pt;
+    const W = 960, H = 300, L = 70, Rt = 20, T = 18, B = 40, w = W - L - Rt, h = H - T - B;
+    if (!cv.length) return '<p class="muted">回收版送不上去，没有曲线。</p>';
+    const ys = cv.map((x) => x[1]).concat([et]);
+    let ymax = Math.min(Math.max(...ys), Math.max(et * 2.2, Math.min(...ys) * 1.5)), ymin = 0;
+    const x = (n) => L + (n - 1) / (nMax - 1) * w, y = (v) => T + h - (Math.min(v, ymax) - ymin) / (ymax - ymin) * h;
+    let g = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13">';
+    const step = niceStep(ymax / 5);
+    for (let v = 0; v <= ymax + 1e-9; v += step) g += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#ece8dd"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end" fill="#777">' + C.group(String(Math.round(v))) + '</text>';
+    const xs = nMax <= 20 ? 1 : nMax <= 50 ? 5 : 10;
+    for (let n = 1; n <= nMax; n++) if (n === 1 || n % xs === 0) g += '<text x="' + x(n) + '" y="' + (T + h + 18) + '" text-anchor="middle" fill="#777">' + n + '</text>';
+    g += '<text x="' + (L + w) + '" y="' + (H - 4) + '" text-anchor="end" fill="#555">一枚最多飞几次 →</text><text x="' + 4 + '" y="' + 12 + '" fill="#555">万元/吨</text>';
+    g += '<line x1="' + L + '" x2="' + (L + w) + '" y1="' + y(et) + '" y2="' + y(et) + '" stroke="#888" stroke-width="2" stroke-dasharray="6 4"/>';
+    g += '<text x="' + (L + w - 4) + '" y="' + (y(et) - 6) + '" text-anchor="end" fill="#555">一次性 ' + C.w1(et) + '</text>';
+    g += '<polyline fill="none" stroke="#22603a" stroke-width="2.5" points="' + cv.map(([n, v]) => x(n).toFixed(1) + ',' + y(v).toFixed(1)).join(' ') + '"/>';
+    cv.forEach(([n, v]) => { g += '<circle cx="' + x(n).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="' + (v < et ? '#22603a' : '#b3261e') + '"/>'; });
+    if (P.n <= nMax) {
+      const cur = cv[P.n - 1][1];
+      g += '<line x1="' + x(P.n) + '" x2="' + x(P.n) + '" y1="' + T + '" y2="' + (T + h) + '" stroke="#2d3a4a" stroke-width="1.5"/>';
+      g += '<text x="' + (x(P.n) + (P.n > nMax * 0.7 ? -6 : 6)) + '" y="' + (T + 14) + '" text-anchor="' + (P.n > nMax * 0.7 ? 'end' : 'start') + '" fill="#2d3a4a" font-weight="600">现在 ' + P.n + ' 次：' + C.w1(cur) + (cur > ymax ? '（超出图顶）' : '') + '</text>';
+    }
+    if (R.crit.n != null && R.crit.n <= nMax) g += '<text x="' + x(R.crit.n) + '" y="' + (y(cv[R.crit.n - 1][1]) + 20) + '" text-anchor="middle" fill="#22603a">第 ' + R.crit.n + ' 次起划算</text>';
+    return g + '</svg>';
+  }
+  function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(v || 1))), r = v / p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 5 ? 5 : 10) * p; }
+  function table(R) {
+    let h = '<tr>' + C.head().map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr>';
+    C.tableRows(R).forEach((row) => { h += '<tr>' + row.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>'; });
+    return h;
+  }
+  function showErrors(errs) {
+    const e = $('error');
+    FIELDS.forEach((k) => $(k).classList.toggle('bad', errs.some((x) => x.field === k)));
+    if (!errs.length) { e.style.display = 'none'; e.textContent = ''; return; }
+    e.style.display = 'block';
+    e.textContent = errs.slice(0, 4).map((x) => x.msg).join('；') + (errs.length > 4 ? '；还有 ' + (errs.length - 4) + ' 处' : '');
+  }
+  function update() {
+    save();
+    const R = C.calculate(state);
+    last = R;
+    if (!R.ok) { showErrors(R.errors); $('out').style.display = 'none'; lastSg = []; return; }
+    showErrors([]);
+    $('out').style.display = '';
+    $('big').textContent = R.headline;
+    $('big').className = R.verdict === 'cheaper' ? 'ok' : R.verdict === 'tie' ? 'eq' : 'no';
+    $('facts').innerHTML = R.facts.map((f) => '<li>' + esc(f) + '</li>').join('');
+    $('bills').innerHTML = billHtml(R, 'exp') + billHtml(R, 'rec');
+    $('mass').innerHTML = massHtml(R);
+    $('chart').innerHTML = chartSvg(R);
+    $('tbl').innerHTML = table(R);
+    lastSg = C.suggestions(state, R);
+    $('sugCard').style.display = lastSg.length ? '' : 'none';
+    $('sugs').innerHTML = lastSg.map((s, i) => '<div class="sug"><span>' + esc(s.text) + '</span><button type="button" data-sg="' + i + '">照这样改</button></div>').join('');
+  }
+
+  /* —— 导出 —— */
+  function stamp() { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function dl(name, blob) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function wrap(ctx, text, maxW, maxLines) {
+    const out = []; let line = '', cut = false;
+    for (const ch of String(text)) {
+      if (ctx.measureText(line + ch).width > maxW && line) {
+        if (out.length + 1 === maxLines) { cut = true; line += ch; break; }
+        let carry = ch;
+        const tail = /[0-9][0-9.,:%]*$|.$/u.exec(line)[0];
+        if ((/[0-9.,:%]/.test(ch) || /[、，。：；）」！？,.)]/.test(ch)) && tail.length < line.length && (/[0-9]/.test(tail) || !/[0-9.,:%]/.test(ch))) { carry = tail + ch; line = line.slice(0, -tail.length); }
+        const op = /[（「(]$/.exec(line); if (op) { line = line.slice(0, -1); carry = op[0] + carry; }
+        out.push(line.replace(/\s+$/, '')); line = carry.replace(/^\s+/, '');
+      } else line += ch;
+    }
+    if (cut) { let l = line; while (l && ctx.measureText(l + '…').width > maxW) l = l.slice(0, -1); out.push(l + '…'); }
+    else if (line) out.push(line);
+    return out;
+  }
+  function card(R) {
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'), P = R.P, F = '"PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillStyle = '#eceae4'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#1f1f1f'; g.font = '700 56px ' + F; g.fillText(NAME, 64, 112);
+    g.fillStyle = '#555'; g.font = '26px ' + F;
+    g.fillText('同一枚两级火箭：一次性 vs 一级回收 · 最多飞 ' + P.n + ' 次 · 成功率 ' + C.w1(P.p) + '%', 64, 158);
+    let y = 200;
+    g.fillStyle = R.verdict === 'cheaper' ? '#22603a' : R.verdict === 'tie' ? '#6b5a12' : '#8c1d16'; g.font = '600 32px ' + F;
+    const hl = wrap(g, R.headline, W - 128, 3); hl.forEach((l, i) => g.fillText(l, 64, y + 12 + i * 46)); y += hl.length * 46 + 30;
+    /* 两张单子 */
+    const bw = (W - 128 - 32) / 2;
+    [['exp', '一次性'], ['rec', '回收版']].forEach(([k, t], j) => {
+      const X = R[k], ok = X.pl.ok, x0 = 64 + j * (bw + 32), win = (R.verdict === 'cheaper' && k === 'rec') || ((R.verdict === 'dearer' || R.verdict === 'cannot') && k === 'exp');
+      const bh = 520;
+      g.fillStyle = '#fffdf7'; g.fillRect(x0, y, bw, bh);
+      g.strokeStyle = win ? '#22603a' : '#cfc7b2'; g.lineWidth = win ? 5 : 2; g.strokeRect(x0, y, bw, bh);
+      g.fillStyle = '#1f1f1f'; g.font = '700 34px ' + F; g.fillText(t, x0 + 24, y + 52);
+      g.fillStyle = '#777'; g.font = '22px ' + F; g.fillText(k === 'rec' ? (ok ? '平均飞 ' + C.f(X.E, 2) + ' 次' : '货为 0 也送不上去') : '一级用一次就扔', x0 + 24, y + 86);
+      let yy = y + 136;
+      const line = (a, b, bold) => { g.fillStyle = '#333'; g.font = (bold ? '600 ' : '') + '24px ' + F; const la = wrap(g, a, bw - 190, 1)[0]; g.fillText(la, x0 + 24, yy); g.textAlign = 'right'; g.fillText(b, x0 + bw - 24, yy); g.textAlign = 'left'; yy += 40; };
+      line('每次送上去', ok ? C.t2(X.pl.m) + ' 吨' : '送不上去', true);
+      X.items.forEach(([a, b]) => line(a.replace(/（.*/, ''), ok ? C.w1(b) : '—'));
+      g.strokeStyle = '#333'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + 24, yy - 26); g.lineTo(x0 + bw - 24, yy - 26); g.stroke();
+      line('每次合计（万元）', ok ? C.w1(X.cost) : '—', true);
+      g.fillStyle = win ? '#22603a' : '#1f1f1f'; g.font = '700 44px ' + F; g.fillText('每吨', x0 + 24, y + bh - 30); g.font = '22px ' + F; g.fillStyle = '#777'; g.fillText('万元', x0 + 124, y + bh - 32); g.fillStyle = win ? '#22603a' : '#1f1f1f'; g.font = '700 44px ' + F; g.textAlign = 'right'; g.fillText(ok ? C.w1(X.pt) : '—', x0 + bw - 24, y + bh - 30); g.textAlign = 'left';
+    });
+    y += 520 + 40;
+    /* 临界值 */
+    g.fillStyle = '#1f1f1f'; g.font = '600 26px ' + F; g.fillText('什么时候就不划算了（每次只改一项）', 64, y); y += 14;
+    g.font = '24px ' + F; g.fillStyle = '#333';
+    const lines = R.facts.filter((x) => /^只看|^降落预留|^要比/.test(x));
+    for (const l of lines) { const ws = wrap(g, '· ' + l, W - 128, 2); ws.forEach((w) => { y += 36; g.fillText(w, 64, y); }); y += 6; if (y > H - 330) break; }
+    /* 起飞质量条 */
+    y += 34;
+    g.fillStyle = '#1f1f1f'; g.font = '600 26px ' + F; g.fillText('起飞质量都去哪了（条长按吨数）', 64, y); y += 20;
+    const rowsM = [['一次性', R.exp.pl], ['回收版', R.rec.pl]], totM = (pl) => pl.D1 + P.p1 + P.d2 + P.p2 + (pl.ok ? pl.m : 0), WM = Math.max(totM(R.exp.pl), totM(R.rec.pl));
+    const bx = 190, bwid = W - 64 - bx;
+    rowsM.forEach(([lab, pl]) => {
+      g.fillStyle = '#333'; g.font = '24px ' + F; g.fillText(lab, 64, y + 30);
+      let xx = bx;
+      [[MC.dry, pl.D1], [MC.asc, P.p1 - pl.R], [MC.res, pl.R], [MC.up, P.d2 + P.p2], [MC.pay, pl.ok ? pl.m : 0]].forEach(([c, v]) => { const ww = Math.max(0, v) / WM * bwid; g.fillStyle = c; g.fillRect(xx, y + 8, ww, 30); xx += ww; });
+      y += 46;
+    });
+    g.font = '21px ' + F; let lx = 64;
+    [[MC.dry, '一级干重'], [MC.asc, '一级上升燃料'], [MC.res, '降落预留 ' + C.t2(R.rec.pl.R) + ' 吨'], [MC.up, '二级'], [MC.pay, '货 ' + C.t2(R.exp.pl.m) + ' → ' + (R.rec.pl.ok ? C.t2(R.rec.pl.m) : '0') + ' 吨']].forEach(([c, t]) => {
+      g.fillStyle = c; g.fillRect(lx, y + 6, 16, 16); g.fillStyle = '#555'; g.fillText(t, lx + 22, y + 22); lx += 30 + g.measureText(t).width + 16;
+    });
+    g.fillStyle = '#777'; g.font = '20px ' + F;
+    wrap(g, '两级火箭方程、每级一个平均比冲的量级估算，不是工程设计。数字是自己填的，默认例子是虚构的，不代表任何真实型号与报价。', W - 128, 2).forEach((l, i) => g.fillText(l, 64, H - 74 + i * 28));
+    return cv;
+  }
+  function bind() {
+    FIELDS.forEach((k) => $(k).addEventListener('input', () => { state[k] = $(k).value; update(); }));
+    $('sugs').addEventListener('click', (e) => { const b = e.target.closest('button[data-sg]'); if (!b) return; const s = lastSg[+b.getAttribute('data-sg')]; if (!s) return; state = copy(s.state); fill(); update(); });
+    $('presets').innerHTML = C.PRESETS.map((p, i) => '<button type="button" class="ghost" data-pre="' + i + '">' + esc(p[0]) + '</button>').join('');
+    $('presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-pre]'); if (!b) return; state = copy(C.PRESETS[+b.getAttribute('data-pre')][1]); fill(); update(); });
+    $('reset').addEventListener('click', () => { state = copy(C.DEFAULT); fill(); update(); });
+    $('dlPNG').addEventListener('click', () => { if (!last || !last.ok) return; card(last).toBlob((b) => dl(NAME + '-1080x1350.png', b), 'image/png'); });
+    $('dlCSV').addEventListener('click', () => { if (!last || !last.ok) return; dl(NAME + '.csv', new Blob([C.toCSV(last, stamp())], { type: 'text/csv;charset=utf-8' })); });
+    $('dlMD').addEventListener('click', () => { if (!last || !last.ok) return; dl(NAME + '.md', new Blob([C.toMD(last, stamp(), lastSg)], { type: 'text/markdown;charset=utf-8' })); });
+    $('dlJSON').addEventListener('click', () => { dl(NAME + '-备份.json', new Blob([C.toJSON(state, last, stamp())], { type: 'application/json' })); });
+  }
+  window.__ex = { state: () => copy(state), last: () => (last && last.ok ? last.headline : null), DEFAULT: C.DEFAULT, presets: C.PRESETS };
+  const saved = load();
+  if (saved) state = saved;
+  fill(); bind(); update();
+})();
+
+  </script>
+</body>
+</html>
